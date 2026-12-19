@@ -1,0 +1,16 @@
+title: 2D Environment Bundle
+description: "Water, foliage, sky, weather and depth for side-view 2D scenes in Unity (URP 2D), working together."
+exclude: ["*.meta", "README.md"]
+markdown: kramdown
+kramdown:
+  input: GFM
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+  - jekyll-titles-from-headings
+  - jekyll-default-layout
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

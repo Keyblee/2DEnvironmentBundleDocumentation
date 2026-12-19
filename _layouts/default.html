@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.url != "/" and page.url != "/index.html" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-toggle" type="button" aria-label="Open the menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>2D Environment Bundle</span>
+    </a>
+    <nav class="toplinks" aria-label="Main">
+      <a href="{{ '/getting-started.html' | relative_url }}">Getting Started</a>
+      <a href="{{ '/troubleshooting.html' | relative_url }}">Troubleshooting</a>
+      <a class="demo-button" href="{{ '/demo/' | relative_url }}">
+        <span class="play" aria-hidden="true"></span>Try the web demo
+      </a>
+    </nav>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <nav id="site-nav" aria-label="Documentation">
+        <p class="nav-group">Start here</p>
+        <a href="{{ '/' | relative_url }}">Overview</a>
+        <a href="{{ '/getting-started.html' | relative_url }}">Getting Started</a>
+        <a href="{{ '/showcase.html' | relative_url }}">The Showcase Scene</a>
+
+        <p class="nav-group"><span class="dot dot-depth"></span>Together</p>
+        <a href="{{ '/working-together.html' | relative_url }}">How the Packs Work Together</a>
+        <a href="{{ '/links.html' | relative_url }}">The Links</a>
+
+        <p class="nav-group"><span class="dot dot-air"></span>Each pack</p>
+        <a href="{{ '/packs.html' | relative_url }}">Pack Documentation</a>
+
+        <p class="nav-group">Reference</p>
+        <a href="{{ '/scripting-api.html' | relative_url }}">Scripting API</a>
+        <a href="{{ '/troubleshooting.html' | relative_url }}">Troubleshooting</a>
+        <a href="{{ '/changelog.html' | relative_url }}">Changelog</a>
+      </nav>
+      <a class="sidebar-demo" href="{{ '/demo/' | relative_url }}">
+        <span class="play" aria-hidden="true"></span>
+        <span><strong>Web demo</strong><br>Walk by the pond, change the weather and the time of day.</span>
+      </a>
+    </aside>
+
+    <main class="content">
+      {% if page.url == "/" or page.url == "/index.html" %}
+      <section class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Unity · URP 2D · Water, Foliage, Sky, Weather, Depth</p>
+          <h1 class="hero-title">Four 2D environment packs, one world.</h1>
+          <p class="hero-lead">Water that splashes and reflects, grass that sways and bends, a sky with day, night and weather, and depth with haze. Linked: the storm blows the grass and the rain ripples the water.</p>
+          <div class="hero-actions">
+            <a class="demo-button big" href="{{ '/demo/' | relative_url }}"><span class="play" aria-hidden="true"></span>Try the web demo</a>
+            <a class="ghost-button" href="{{ '/getting-started.html' | relative_url }}">Get started</a>
+          </div>
+        </div>
+        <div class="scene-cards">
+          <a class="scene-card" href="{{ '/packs.html#fluid-shaders-2d' | relative_url }}"><img src="{{ '/Images/fluid.png' | relative_url }}" alt=""><span>Fluid</span></a>
+          <a class="scene-card" href="{{ '/packs.html#foliage-shaders-2d' | relative_url }}"><img src="{{ '/Images/foliage.png' | relative_url }}" alt=""><span>Foliage</span></a>
+          <a class="scene-card" href="{{ '/packs.html#sky--weather-2d' | relative_url }}"><img src="{{ '/Images/weather.png' | relative_url }}" alt=""><span>Sky &amp; Weather</span></a>
+          <a class="scene-card" href="{{ '/packs.html#depth--atmosphere-2d' | relative_url }}"><img src="{{ '/Images/depth.png' | relative_url }}" alt=""><span>Depth</span></a>
+        </div>
+      </section>
+      {% endif %}
+
+      <div class="page">
+        <article class="markdown">
+          {{ content }}
+        </article>
+        <aside class="toc" id="toc" aria-label="On this page"></aside>
+      </div>
+
+      <nav class="pager" id="pager" aria-label="Previous and next page"></nav>
+
+      <footer class="footer">
+        2D Environment Bundle · Sebastian Escobar ·
+        <a href="{{ '/demo/' | relative_url }}">Web demo</a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>
